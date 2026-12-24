@@ -40,7 +40,7 @@ def main():
     #     print("Documents indexed successfully.")
     #     return
 
-    llm = ChatGoogleGenerativeAI(model=settings.chat_model, temperature=0.2, api_key=settings.gemini_api_key)
+    llm = ChatGoogleGenerativeAI(model=settings.chat_model, temperature=0.2, api_key=settings.chat_model_api_key)
 
     if "agent" in sys.argv:
         agent = create_agent(

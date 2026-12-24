@@ -14,11 +14,11 @@ from app.config import settings
 from app.services.knowladge import get_context
 
 
-
-
 def answer(db: Session, question: str, llm: ChatGoogleGenerativeAI):
     context = get_context(db, question)
-    print("Найденные фрагменты базы знаний: ", context.__len__())
+
+    if not context:
+        return "В базе нет подходящих данных."
 
     prompt = ChatPromptTemplate.from_messages([
         ("system", SYSTEM_PROMPT),
@@ -30,7 +30,9 @@ def answer(db: Session, question: str, llm: ChatGoogleGenerativeAI):
 
 def answer_local(db: Session, question: str, llm: Client):
     context = get_context(db, question)
-    print("Найденные фрагменты базы знаний: ", context.__len__())
+
+    if not context:
+            return "В базе нет подходящих данных."
 
     response = llm.generate(
         system=SYSTEM_PROMPT, 
